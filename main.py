@@ -6,8 +6,8 @@ import streamlit as st
 # --- Cache the model and columns ---
 @st.cache_resource
 def load_model():
-    model = joblib.load("naive_bayes_model.joblib")
-    feature_columns = joblib.load("naive_bayes_columns.joblib")
+    model = joblib.load("random_forest_model.joblib")
+    feature_columns = joblib.load("random_forest_columns.joblib")
     return model, feature_columns
 
 model, feature_columns = load_model()
@@ -28,6 +28,7 @@ st.set_page_config(page_title="Breast Cancer Diagnostic Prediction", page_icon="
 
 st.title("🩺 Breast Cancer Diagnostic Prediction System")
 st.write("Enter diagnostic measurements of cell nuclei to predict if the tumor is **Benign (non-cancerous)** or **Malignant (cancerous)**.")
+st.caption("⚠️ Note: This system is for educational and research purposes only, not a substitute for medical diagnosis.")
 
 # --- Feature Guide ---
 with st.expander("📘 Guide: What Each Feature Means"):
@@ -193,5 +194,3 @@ if uploaded_file:
             st.write(f" - Probability (Benign): {probs[i][0]:.4f}")
             st.write(f" - Probability (Malignant): {probs[i][1]:.4f}")
             st.write("---")
-
-    st.caption("⚠️ Note: This system is for educational and research purposes only, not a substitute for medical diagnosis.")
